@@ -2921,7 +2921,8 @@
     "roasted Japanese-style black sesame seeds",
     "white and black sesame seeds",
     "toasted and ground sesame seeds",
-    "toasted white seeds"
+    "toasted white seeds",
+    "sesame seeds, toasted"
    ],
    "exact_only": [],
    "violates": [
@@ -10330,7 +10331,9 @@
    "names": {
     "candy sprinkles": 6
    },
-   "aliases": [],
+   "aliases": [
+    "star-shaped candy sprinkles"
+   ],
    "exact_only": [],
    "violates": [],
    "source": "curated",
@@ -34479,7 +34482,8 @@
    "aliases": [
     "nori sheets",
     "gim",
-    "kizami nori"
+    "kizami nori",
+    "nori seaweed, roasted"
    ],
    "exact_only": [],
    "violates": [],
@@ -41014,7 +41018,9 @@
    "names": {
     "corn chex": 1
    },
-   "aliases": [],
+   "aliases": [
+    "toasted corn woven squares cereal"
+   ],
    "exact_only": [],
    "violates": [],
    "source": "curated",
@@ -50167,7 +50173,9 @@
    "names": {
     "compound butter": 1
    },
-   "aliases": [],
+   "aliases": [
+    "garlic butter"
+   ],
    "exact_only": [],
    "violates": [
     2
@@ -51962,7 +51970,8 @@
     "peppermint candy canes",
     "candy canes",
     "crushed soft peppermint candies",
-    "crushed peppermints"
+    "crushed peppermints",
+    "mini peppermint candy cane"
    ],
    "exact_only": [],
    "violates": [],
@@ -61548,11 +61557,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-11-29"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review) - merged into 2793 (Corn Chex); lines re-pointed there",
+   "added": "2026-11-29",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "3981": {
    "name": "mini brownies",
@@ -61561,11 +61573,20 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    1,
+    2,
+    11
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-11-29"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review)",
+   "added": "2026-11-29",
+   "diet_flags": [
+    "dairy",
+    "egg",
+    "not_paleo"
+   ]
   },
   "3982": {
    "name": "mini peppermint candy cane",
@@ -61574,11 +61595,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-11-29"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review) - merged into 3422 (peppermint candy); lines re-pointed there",
+   "added": "2026-11-29",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "3983": {
    "name": "star-shaped candy sprinkles",
@@ -61587,11 +61611,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-11-29"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review) - merged into 1138 (candy sprinkles); lines re-pointed there",
+   "added": "2026-11-29",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "3984": {
    "name": "nori seaweed, roasted",
@@ -61600,11 +61627,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-06"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review) - merged into 2426 (nori); lines re-pointed there",
+   "added": "2026-12-06",
+   "diet_flags": []
   },
   "3985": {
    "name": "sesame seeds, toasted",
@@ -61613,11 +61641,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    12
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-06"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review) - merged into 181 (sesame seeds); lines re-pointed there",
+   "added": "2026-12-06",
+   "diet_flags": []
   },
   "3986": {
    "name": "garlic butter",
@@ -61626,11 +61657,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-06"
+   "note": "decided by the user 2026-12-06 (weekly Albertsons review) - merged into 3316 (compound butter); lines re-pointed there",
+   "added": "2026-12-06",
+   "diet_flags": [
+    "dairy"
+   ]
   }
  }
 }

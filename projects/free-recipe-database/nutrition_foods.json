@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-11-20",
+  "built": "2026-12-06",
   "sources": [
    "USDA FoodData Central, SR Legacy (2018). Public domain.",
    "Health Canada, Canadian Nutrient File 2015. Open Government Licence - Canada.",
@@ -15544,6 +15544,11 @@
    "ref": "sr:167932",
    "note": "whole wheat pâte brisée pie crust -> easy pie crust (stand-in)",
    "flag": true
+  },
+  "3981": {
+   "ref": "sr:172713",
+   "note": "mini brownies -> Cookies, brownies, commercially prepared (SR)",
+   "flag": false
   }
  },
  "composites": {
@@ -122742,6 +122747,146 @@
     }
    ]
   },
+  "sr:172713": {
+   "name": "Cookies, brownies, commercially prepared",
+   "source": "sr",
+   "tier": 1,
+   "per_100g": {
+    "energy": 405.0,
+    "alcohol": 0.0,
+    "ash": 1.3,
+    "caffeine": 2.0,
+    "water": 13.6,
+    "carbs": 63.9,
+    "fiber": 2.1,
+    "sugars": 36.61,
+    "fat": 16.3,
+    "monounsaturated": 8.965,
+    "polyunsaturated": 2.259,
+    "omega_3": 0.16,
+    "omega_6": 2.094,
+    "saturated": 4.235,
+    "cholesterol": 17.0,
+    "protein": 4.8,
+    "alanine": 0.219,
+    "arginine": 0.256,
+    "aspartic_acid": 0.392,
+    "cystine": 0.105,
+    "glutamic_acid": 0.952,
+    "glycine": 0.171,
+    "histidine": 0.102,
+    "isoleucine": 0.224,
+    "leucine": 0.361,
+    "lysine": 0.26,
+    "methionine": 0.112,
+    "phenylalanine": 0.241,
+    "proline": 0.298,
+    "serine": 0.285,
+    "threonine": 0.189,
+    "tryptophan": 0.064,
+    "tyrosine": 0.166,
+    "valine": 0.264,
+    "b1_thiamine": 0.255,
+    "b2_riboflavin": 0.21,
+    "b3_niacin": 1.721,
+    "b5_pantothenic_acid": 0.547,
+    "b6_pyridoxine": 0.035,
+    "b12_cobalamin": 0.07,
+    "choline": 10.0,
+    "folate": 72.0,
+    "vitamin_a": 20.0,
+    "vitamin_c": 0.0,
+    "vitamin_d": 0.0,
+    "vitamin_e": 0.15,
+    "vitamin_k": 6.5,
+    "calcium": 29.0,
+    "copper": 0.224,
+    "iron": 2.25,
+    "magnesium": 31.0,
+    "manganese": 0.128,
+    "phosphorus": 101.0,
+    "potassium": 149.0,
+    "selenium": 6.3,
+    "sodium": 286.0,
+    "zinc": 0.72
+   },
+   "quality": {
+    "energy": "unknown",
+    "alcohol": "unknown",
+    "ash": "unknown",
+    "caffeine": "imputed",
+    "water": "unknown",
+    "carbs": "unknown",
+    "fiber": "unknown",
+    "sugars": "imputed",
+    "fat": "unknown",
+    "monounsaturated": "imputed",
+    "polyunsaturated": "imputed",
+    "omega_3": "imputed",
+    "omega_6": "imputed",
+    "saturated": "imputed",
+    "cholesterol": "unknown",
+    "protein": "unknown",
+    "alanine": "unknown",
+    "arginine": "unknown",
+    "aspartic_acid": "unknown",
+    "cystine": "unknown",
+    "glutamic_acid": "unknown",
+    "glycine": "unknown",
+    "histidine": "unknown",
+    "isoleucine": "unknown",
+    "leucine": "unknown",
+    "lysine": "unknown",
+    "methionine": "unknown",
+    "phenylalanine": "unknown",
+    "proline": "unknown",
+    "serine": "unknown",
+    "threonine": "unknown",
+    "tryptophan": "unknown",
+    "tyrosine": "unknown",
+    "valine": "unknown",
+    "b1_thiamine": "unknown",
+    "b2_riboflavin": "unknown",
+    "b3_niacin": "unknown",
+    "b5_pantothenic_acid": "unknown",
+    "b6_pyridoxine": "unknown",
+    "b12_cobalamin": "imputed",
+    "choline": "imputed",
+    "folate": "calculated",
+    "vitamin_a": "imputed",
+    "vitamin_c": "imputed",
+    "vitamin_d": "imputed",
+    "vitamin_e": "imputed",
+    "vitamin_k": "imputed",
+    "calcium": "unknown",
+    "copper": "unknown",
+    "iron": "unknown",
+    "magnesium": "unknown",
+    "manganese": "imputed",
+    "phosphorus": "unknown",
+    "potassium": "unknown",
+    "selenium": "imputed",
+    "sodium": "label",
+    "zinc": "unknown"
+   },
+   "portions": [
+    {
+     "amount": 1.0,
+     "unit": "package, Little Debbie (twin wrapped)",
+     "grams": 61.0
+    },
+    {
+     "amount": 1.0,
+     "unit": "square, large (2-3/4\" sq x 7/8\")",
+     "grams": 56.0
+    },
+    {
+     "amount": 1.0,
+     "unit": "oz",
+     "grams": 28.35
+    }
+   ]
+  },
   "sr:172714": {
    "name": "Cookies, chocolate wafers",
    "source": "sr",
@@ -229511,6 +229656,9 @@
   "1185": {
    "density": 1.25
   },
+  "1215": {
+   "density": 0.14
+  },
   "1219": {
    "density": 0.47
   },
@@ -230184,6 +230332,9 @@
   },
   "3939": {
    "density": 0.09
+  },
+  "3981": {
+   "item": 25
   }
  },
  "corrections": {
