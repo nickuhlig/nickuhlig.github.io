@@ -20,7 +20,11 @@
     3,
     4
   ],
-  "violated_restriction_ids": null,
+  "violated_restriction_ids": [
+    2,
+    10,
+    14
+  ],
   "variety_tag_ids": [],
   "cuisine_tag_ids": [],
   "recipe_category_id": null,
@@ -31,7 +35,7 @@
   "cookwares": [],
   "ingredients": [
     {
-      "ingredient_id": 4011,
+      "ingredient_id": 238,
       "name": "baby fingerling potatoes",
       "quantity": "1 ½ lb"
     },
@@ -41,7 +45,7 @@
       "quantity": "½ small pkg"
     },
     {
-      "ingredient_id": 4012,
+      "ingredient_id": 1200,
       "name": "triple cream brie cheese wheel",
       "quantity": "1 (9 oz)"
     },
@@ -96,7 +100,87 @@
       "secondary_message": null
     }
   ],
-  "nutrition": {},
+  "nutrition": {
+    "energy": 247.47,
+    "alcohol": 0.5,
+    "ash": 2.72,
+    "caffeine": 0.0,
+    "water": 117.81,
+    "carbs": 18.89,
+    "fiber": 2.22,
+    "sugars": 1.7,
+    "fat": 14.21,
+    "monounsaturated": 5.05,
+    "polyunsaturated": 0.67,
+    "omega_3": 0.17,
+    "omega_6": 0.49,
+    "saturated": 7.76,
+    "cholesterol": 42.5,
+    "protein": 11.08,
+    "alanine": 0.43,
+    "arginine": 0.42,
+    "aspartic_acid": 1.08,
+    "cystine": 0.07,
+    "glutamic_acid": 2.23,
+    "glycine": 0.23,
+    "histidine": 0.34,
+    "isoleucine": 0.51,
+    "leucine": 0.93,
+    "lysine": 0.9,
+    "methionine": 0.28,
+    "phenylalanine": 0.58,
+    "proline": 1.11,
+    "serine": 0.58,
+    "threonine": 0.39,
+    "tryptophan": 0.16,
+    "tyrosine": 0.56,
+    "valine": 0.68,
+    "b1_thiamine": 0.12,
+    "b2_riboflavin": 0.27,
+    "b3_niacin": 1.5,
+    "b5_pantothenic_acid": 0.62,
+    "b6_pyridoxine": 0.3,
+    "b12_cobalamin": 0.7,
+    "choline": 25.38,
+    "folate": 48.9,
+    "vitamin_a": 78.16,
+    "vitamin_c": 12.55,
+    "vitamin_d": 0.21,
+    "vitamin_e": 0.44,
+    "vitamin_k": 5.94,
+    "calcium": 97.96,
+    "copper": 0.17,
+    "iron": 1.39,
+    "magnesium": 37.05,
+    "manganese": 0.23,
+    "phosphorus": 152.1,
+    "potassium": 597.19,
+    "selenium": 6.74,
+    "sodium": 385.12,
+    "zinc": 1.43
+  },
+  "nutrition_meta": {
+    "source": "calculated",
+    "date": "2026-12-13",
+    "lines": 7,
+    "counted": 7,
+    "partial": false,
+    "from_metric_twin": [
+      "triple cream brie cheese wheel"
+    ],
+    "estimated_share": 0.0,
+    "omitted_fields": [
+      "starch",
+      "fructose",
+      "galactose",
+      "glucose",
+      "lactose",
+      "maltose",
+      "sucrose",
+      "sugar_alcohol",
+      "transfats"
+    ]
+  },
   "schema_metadata": null,
   "sibling_variant_ids": [
     1036216,

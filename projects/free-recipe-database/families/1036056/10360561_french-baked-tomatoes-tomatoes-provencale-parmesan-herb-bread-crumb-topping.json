@@ -20,7 +20,11 @@
     3,
     4
   ],
-  "violated_restriction_ids": null,
+  "violated_restriction_ids": [
+    1,
+    2,
+    10
+  ],
   "variety_tag_ids": [],
   "cuisine_tag_ids": [],
   "recipe_category_id": null,
@@ -31,9 +35,10 @@
   "cookwares": [],
   "ingredients": [
     {
-      "ingredient_id": 4015,
+      "ingredient_id": 260,
       "name": "beefsteak (or hothouse) tomato",
-      "quantity": "6"
+      "quantity": "6",
+      "weigh_as": "1320 g"
     },
     {
       "ingredient_id": 106,
@@ -71,7 +76,7 @@
       "quantity": "1 tsp"
     },
     {
-      "ingredient_id": 4016,
+      "ingredient_id": 3082,
       "name": "marjoram, dried",
       "quantity": "1 tsp"
     },
@@ -131,7 +136,84 @@
       "secondary_message": null
     }
   ],
-  "nutrition": {},
+  "nutrition": {
+    "energy": 195.77,
+    "alcohol": 0.0,
+    "ash": 2.98,
+    "caffeine": 0.0,
+    "water": 213.7,
+    "carbs": 19.37,
+    "fiber": 3.77,
+    "starch": 8.05,
+    "sugars": 6.71,
+    "fructose": 3.35,
+    "galactose": 0.0,
+    "glucose": 3.0,
+    "lactose": 0.0,
+    "maltose": 0.26,
+    "sucrose": 0.0,
+    "fat": 11.5,
+    "monounsaturated": 7.2,
+    "polyunsaturated": 1.46,
+    "omega_3": 0.13,
+    "omega_6": 1.34,
+    "saturated": 2.27,
+    "cholesterol": 3.2,
+    "protein": 5.69,
+    "alanine": 0.19,
+    "arginine": 0.2,
+    "aspartic_acid": 0.54,
+    "cystine": 0.07,
+    "glutamic_acid": 1.95,
+    "glycine": 0.15,
+    "histidine": 0.15,
+    "isoleucine": 0.22,
+    "leucine": 0.38,
+    "lysine": 0.3,
+    "methionine": 0.1,
+    "phenylalanine": 0.26,
+    "proline": 0.45,
+    "serine": 0.26,
+    "threonine": 0.19,
+    "tryptophan": 0.06,
+    "tyrosine": 0.19,
+    "valine": 0.26,
+    "b1_thiamine": 0.22,
+    "b2_riboflavin": 0.12,
+    "b3_niacin": 2.32,
+    "b5_pantothenic_acid": 0.31,
+    "b6_pyridoxine": 0.21,
+    "b12_cobalamin": 0.11,
+    "choline": 18.18,
+    "folate": 64.13,
+    "vitamin_a": 121.62,
+    "vitamin_c": 36.04,
+    "vitamin_d": 0.02,
+    "vitamin_e": 2.58,
+    "vitamin_k": 98.4,
+    "calcium": 124.52,
+    "copper": 0.18,
+    "iron": 2.17,
+    "magnesium": 37.99,
+    "manganese": 0.47,
+    "phosphorus": 112.94,
+    "potassium": 593.62,
+    "selenium": 4.51,
+    "sodium": 582.49,
+    "zinc": 0.8
+  },
+  "nutrition_meta": {
+    "source": "calculated",
+    "date": "2026-12-13",
+    "lines": 14,
+    "counted": 14,
+    "partial": false,
+    "estimated_share": 0.0,
+    "omitted_fields": [
+      "sugar_alcohol",
+      "transfats"
+    ]
+  },
   "schema_metadata": null,
   "sibling_variant_ids": [
     1036056,

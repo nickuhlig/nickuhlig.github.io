@@ -266,6 +266,9 @@ def normalize_raw(raw: str) -> str:
     'boneless, skinless' / 'bone-in, skin-on' pairs lose their comma so they are not read as 'name, prep'."""
     s = " ".join(raw.replace("\xa0", " ").split())
     s = re.sub(r"(\d)⁄(\d)", r"\1/\2", s)                                                                               # "1⁄2 teaspoons": a fraction slash
+    s = re.sub(r"\b((?:low|reduced)[- ]fat|non[- ]?fat)\s*\(\s*[12]\s*(?:%|percent)\s*\)\s*", r"\1 ", s, flags=re.I)       # "low-fat (1 percent) milk" (before the dairy rule)
+    s = re.sub(r"^([\d½¼¾⅓⅔⅛ /.]+(?:\s*heaping|\s*scant)?\s*[a-z]+)/about\s+([\d½¼¾⅓⅔⅛ /.,]+\s*(?:grams?|kilograms?|ounces?|pounds?|milliliters?|liters?|g|kg|ml))\b\s*",
+               r"\1 (\2) ", s, flags=re.I)                                                                                     # "1 tablespoon/about 13 grams light brown sugar"
     s = re.sub(r"(\d+(?:\s*[½¼¾])?)-\s+or\s+(\d+(?:\s*[½¼¾])?)-(ounce|pound|inch)\b", r"\1- to \2-\3", s, flags=re.I)        # "1 6 ½- or 7-ounce can tuna" (before the size rules)
     s = re.sub(r"\b(one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|fifteen|sixteen|twenty|twenty-eight)-(ounce|pound|inch)\b",
                lambda m: f"{['one','two','three','four','five','six','seven','eight','nine','ten'].index(m.group(1).lower()) + 1 if m.group(1).lower() in ['one','two','three','four','five','six','seven','eight','nine','ten'] else {'twelve': 12, 'fourteen': 14, 'fifteen': 15, 'sixteen': 16, 'twenty': 20, 'twenty-eight': 28}[m.group(1).lower()]}-{m.group(2)}", s, flags=re.I)   # "1 six-ounce can"
@@ -305,7 +308,7 @@ def normalize_raw(raw: str) -> str:
     s = re.sub(r"\s*[—–]\s*(?:for dry hopping[^,]*|\d+\s+minutes?)$", "", s, flags=re.I)                    # "Centennial Hops—60 minutes"
     s = re.sub(r"\b(\w+)-\s+or\s+\w+-(\w+)\b", r"\1-\2", s)                                               # "oil- or salt-packed" -> "oil-packed"
     s = re.sub(r"\b(torn|cubed|diced|crumbled)\s+pieces\s+of\s+", "", s, flags=re.I)                         # "6 cups torn pieces of babka"
-    s = re.sub(r"\b(tablespoons?|teaspoons?|cups?|ounces?|pounds?|grams?|pieces?|slices?|strips?|cans?|jars?|\d|\))\s+(dark|unripe|whole|bone-in|boneless|skin-on|skin on|skinless|creamy|crunchy|smooth|full-fat|low-fat|nonfat|reduced-fat|plump|pure|thick-cut|thin-cut|thick cut|unsalted|salted|unsweetened|sweetened|plain|ripe|firm|mild|spicy|lean|crusty|fresh|dried|frozen|canned|good-quality|high-quality|mixed|assorted|unflavored|low-protein|short)\s*,\s+(?=[a-z])", r"\1 \2 ", s, flags=re.I)   # "3 tablespoons creamy, unsweetened peanut butter"
+    s = re.sub(r"\b(tablespoons?|teaspoons?|cups?|ounces?|pounds?|grams?|pieces?|slices?|strips?|cans?|jars?|\d|\))\s+(dark|unripe|whole|blanched|fine|coarse|dry|bone-in|boneless|skin-on|skin on|skinless|creamy|crunchy|smooth|full-fat|low-fat|nonfat|reduced-fat|plump|pure|thick-cut|thin-cut|thick cut|unsalted|salted|unsweetened|sweetened|plain|ripe|firm|mild|spicy|lean|crusty|fresh|dried|frozen|canned|good-quality|high-quality|mixed|assorted|unflavored|low-protein|short)\s*,\s+(?=[a-z])", r"\1 \2 ", s, flags=re.I)   # "3 tablespoons creamy, unsweetened peanut butter"
     s = re.sub(r"\s*\*+\s*$", "", s)                                                                                          # "falernum*"
     s = re.sub(r"\s*\([^()]*\([^()]*\)[^()]*\b(?:bags?|packages?|cans?|jars?|containers?|boxes?)\)", "", s, flags=re.I)        # "(two 5.2-ounce (150g) bags)", "(2 (8-ounce) packages)"
     s = re.sub(r"^(?:a\s+few|few|several)\s+(?=(?:dash|dashes|drops?|pinch|pinches|splash|splashes|shakes?|sprigs?|grinds?|leaves)\b)", "3 ", s, flags=re.I)   # "Several dashes hot sauce", "Few shakes salt"
@@ -325,7 +328,13 @@ def normalize_raw(raw: str) -> str:
     s = re.sub(r"^(?=(?:teaspoons?|tablespoons?|cups?)\s+\S)", "1 ", s, flags=re.I)                                           # "teaspoon tomato paste": the page left out the 1
     s = re.sub(rf"^((?:{NUM})\s+(?:(?:tablespoons?|teaspoons?|cups?|pounds?|ounces?)\s+)?)((?:{PREP_VERBS})\s+or\s+(?:{PREP_VERBS}))\s+(.+)$",
                r"\1\3, \2", s, flags=re.I)                                                                                     # "1 tablespoon slivered or chopped fresh sage"
-    s = re.sub(r"^kernels\s+(?:cut\s+)?(?:from|of)\s+(\d+)\s+ears?\s+(?:of\s+)?(?:fresh\s+)?corn\b", r"\1 ears corn, kernels cut off", s, flags=re.I)   # "Kernels from 4 ears corn"
+    s = re.sub(r"^kernels\s+(?:cut\s+)?(?:from|of)\s+(\d+|an?|one)\s+ears?\s+(?:of\s+)?(?:(?:fresh|yellow|white|sweet)\s+)*corn\b",
+               lambda m: f"{1 if not m.group(1)[0].isdigit() else m.group(1)} ears corn, kernels cut off", s, flags=re.I)   # "Kernels from 4 ears corn", "Kernels from 1 ear of yellow corn"
+    s = re.sub(r"^(?:the\s+)?seeds\s+(?:from|of)\s+(\d+|an?|one)\s+(pomegranates?)\b", lambda m: f"{1 if not m.group(1)[0].isdigit() else m.group(1)} {m.group(2)}, seeds removed", s, flags=re.I)   # "Seeds from 1 pomegranate"
+    s = re.sub(r"^(shredded\s+|picked\s+)?meat\s+(?:from|of)\s+(\d+|an?|one)\s+([^,]+)",
+               lambda m: f"{1 if not m.group(2)[0].isdigit() else m.group(2)} {m.group(3)}, meat {(m.group(1) or 'picked').strip().lower()} from the bone", s, flags=re.I)   # "Shredded meat from 1 smoked ham hock"
+    s = re.sub(r"\b([A-Za-z]+)\s+or\s+other\s+(?:[a-z]+\s+){0,3}?(?:chil[ei]|chilli)\s+powder\b", r"\1 chile powder", s, flags=re.I)   # "Kashmiri or other mild red chile powder"
+    s = re.sub(r"\bcourse\s+(?=(?:sea\s+|kosher\s+)?salt\b)", "coarse ", s, flags=re.I)                                   # "Course salt": a typo
     s = re.sub(r"\bmillil[ei]ters?\b", "milliliter", s, flags=re.I)
     s = re.sub(r"^(\d+)\s+(\d+)[- ]?(milliliter|ml|liter)\s+(bottles?|cans?|jars?)\b", r"\1 (\2 \3) \4", s, flags=re.I)   # "2 750-milliliter bottles light dessert wine"
     s = re.sub(rf"^((?:{NUM})\s+(?:cups?|tablespoons?|teaspoons?))\s+(\S.*?)\s+less\s+((?:{NUM})\s+(?:cups?|tablespoons?|teaspoons?))\b", r"\1 minus \3 \2", s, flags=re.I)   # "⅔ cup sugar less 1 tablespoon" -> "⅔ cup minus 1 tablespoon sugar"
@@ -1163,7 +1172,7 @@ PREP_DESCRIPTORS = ("single-serving", "mildly flavored", "slab", "skinned and cu
 # Words that may describe the ingredient itself: peeled off only to find an existing match, never to name a new entry.
 DESCRIPTORS = PREP_DESCRIPTORS + ("bone in skin on", "skin on bone in", "skin-on", "skin on", "bone in", "fresh", "ripe", "large", "small",
                                   "medium", "toasted", "cooked", "raw", "whole", "packed", "old fashioned", "reduced sodium",
-                                  "low sodium", "boneless skinless", "boneless", "skinless")
+                                  "low sodium", "boneless skinless", "boneless", "skinless", "very soft", "red ripe", "very ripe", "firm ripe", "shelled")
 MODIFIERS = ("bone in skin on", "boneless skinless", "unsalted", "salted", "boneless", "skinless", "bone in", "ground", "dried", "frozen",
              "smoked", "light", "dark", "reduced sodium", "low sodium")
 GENERIC_HEADS = {"lettuce", "oil", "cheese", "sauce", "vinegar", "sugar", "flour", "salt", "milk", "cream", "butter", "broth", "paste", "powder",
@@ -1189,11 +1198,11 @@ ALIASES = {"ground black pepper": "black pepper", "ground white pepper": "white 
 LEADING_PREP_VERBS = ("chopped", "minced", "diced", "cubed", "quartered", "halved", "snipped", "seeded", "deseeded", "stemmed", "rinsed",
                       "julienned", "torn", "slivered", "sliced", "grated", "crumbled", "melted", "softened", "beaten", "whisked", "toasted",
                       "trimmed", "cored", "scrubbed", "cleaned", "mashed", "smashed", "crushed", "pureed", "puréed", "washed", "steamed",
-                      "boiled", "picked", "zested", "juiced", "cracked", "pounded", "pulverized", "scraped", "shaved", "peeled", "deveined")
+                      "boiled", "picked", "zested", "juiced", "cracked", "pounded", "pulverized", "scraped", "shaved", "peeled", "deveined", "sifted")
 # ... except where the prep word and the food make a product you buy that way (blanched almonds and hulled seeds are not on the list at all)
 LEADING_PREP_PRODUCTS = {"seeded": r"\b(?:breads?|rolls?|buns?|bagels?|raisins|crackers?)$", "crushed": r"^ice$", "cubed": r"^ice$",
                          "cracked": r"^ice$|\bwheat$", "shaved": r"katsuobushi|bonito", "toasted": r"\bsesame (?:seed )?oil$"}
-_LEAD_ADVERBS = r"(?:very|finely|coarsely|roughly|thinly|thickly|freshly|lightly|well|evenly|fine|thin)"
+_LEAD_ADVERBS = r"(?:very|finely|coarsely|roughly|thinly|thickly|freshly|lightly|slightly|well|evenly|fine|thin)"
 LEADING_PREP_RE = re.compile(
     rf"^((?:(?:{_LEAD_ADVERBS})\s+)*(?:{'|'.join(LEADING_PREP_VERBS)})(?:(?:\s*(?:,|and|or|,\s*and)\s*|\s+)(?:(?:{_LEAD_ADVERBS})\s+)*(?:{'|'.join(LEADING_PREP_VERBS)}))*)\s+(?=\S)", re.I)
 ADVERB_RE = re.compile(r"^(?!only\b|family\b|early\b|daily\b|jelly\b|belly\b|holly\b|lily\b|italy\b)[a-z]{4,}ly\s+(?=\S)")   # "freshly minced garlic"
@@ -1441,6 +1450,23 @@ class Resolver:
             else:
                 out.append(p)
         return out + [parts[-1]]
+
+    def first_option(self, name: str, names: list[str]) -> str:
+        """The ingredient of an "A or B" line. split_alternatives borrows B's noun for A ("vegetable or canola oil" ->
+        "vegetable oil"); when that borrowed form is not a known food but A on its own, or A with B's last word, is
+        ("sake or dry sherry" -> "sake", not "sake sherry"; "pumpkin or butternut squash" -> "pumpkin";
+        "instant or fine ground polenta" -> "instant polenta"), that form is used."""
+        carried = names[0]
+        if len(names) < 2 or self.known(carried) is not None:
+            return carried
+        bare = re.split(r"\s+or\s+", re.split(r",|\bsuch as\b", name)[0].strip())[0].strip()
+        head = names[-1].split()[-1] if names[-1].split() else ""
+        for cand in (bare, f"{bare} {head}" if head and not bare.lower().endswith(head.lower()) else None):
+            if cand and cand != carried:
+                rest, _ = self.split_leading_prep(cand)
+                if self.known(rest) is not None:
+                    return cand
+        return carried
 
     def split_leading_prep(self, name: str) -> tuple[str, str]:
         """'seeded and finely diced tomatoes' -> ('tomatoes', 'seeded and finely diced'); ('name', '') when nothing moves.
@@ -1790,8 +1816,8 @@ def build_ingredients(parsed: dict, ctx: Context, recipe_name: str, is_drink: bo
             ctx.review["dropped_prep"].append((recipe_name, line.prep))
         # "A or B": the first listed is the ingredient (its restrictions are the recipe's); the rest are optional substitutions
         names = [line.name] if match_as else Resolver.split_alternatives(line.name)
-        first = names[0]
-        if not match_as:                                                # "snipped fresh chives" -> "fresh chives", prep "snipped"
+        first = names[0] if match_as else ctx.resolver.first_option(line.name, names)
+        if not match_as:                                              # "snipped fresh chives" -> "fresh chives", prep "snipped"
             rest, lead = ctx.resolver.split_leading_prep(first)
             if lead:
                 first = rest

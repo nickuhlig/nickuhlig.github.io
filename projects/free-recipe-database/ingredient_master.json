@@ -1974,7 +1974,8 @@
     "smooth Dijon mustard",
     "Dijon-style mustard",
     "Dijon-type mustard",
-    "imported mustard"
+    "imported mustard",
+    "Maille® Dijon Originale traditional Dijon mustard"
    ],
    "exact_only": [],
    "violates": [
@@ -3760,7 +3761,8 @@
     "Jersey Royal potatoes",
     "tiny new potatoes",
     "baby creamer potatoes",
-    "tiny potatoes"
+    "tiny potatoes",
+    "baby fingerling potatoes"
    ],
    "exact_only": [],
    "violates": [
@@ -4065,7 +4067,8 @@
     "yellow tomatoes",
     "ripe field tomatoes",
     "vine tomatoes",
-    "ripe tomatoes - peeled"
+    "ripe tomatoes - peeled",
+    "beefsteak (or hothouse) tomato"
    ],
    "exact_only": [],
    "violates": [
@@ -4228,7 +4231,8 @@
     "plump unbroken walnut",
     "black walnuts",
     "shelled walnuts",
-    "broken walnut meats"
+    "broken walnut meats",
+    "chopped walnuts"
    ],
    "exact_only": [],
    "violates": [
@@ -5521,7 +5525,9 @@
    "names": {
     "vegan mayonnaise": 662
    },
-   "aliases": [],
+   "aliases": [
+    "plant-based mayonnaise"
+   ],
    "exact_only": [],
    "violates": [],
    "source": "mealime_learned",
@@ -8873,7 +8879,8 @@
     "brown beef broth",
     "brown broth",
     "hot beef broth",
-    "simmering beef broth"
+    "simmering beef broth",
+    "beef stock"
    ],
    "exact_only": [],
    "violates": [],
@@ -11381,7 +11388,9 @@
    "names": {
     "best foods® or hellmann's® garlic mayo aioli dip & spread": 2
    },
-   "aliases": [],
+   "aliases": [
+    "garlic aioli"
+   ],
    "exact_only": [],
    "violates": [
     11
@@ -11581,7 +11590,8 @@
    },
    "aliases": [
     "brie",
-    "double cream Brie cheese"
+    "double cream Brie cheese",
+    "triple cream brie cheese wheel"
    ],
    "exact_only": [],
    "violates": [
@@ -19424,7 +19434,9 @@
    "names": {
     "beef bottom round roast, boneless": 2
    },
-   "aliases": [],
+   "aliases": [
+    "beef round rump roast, boneless"
+   ],
    "exact_only": [],
    "violates": [],
    "source": "curated",
@@ -22668,7 +22680,8 @@
     "peppercorns",
     "black peppercorns",
     "Black peppercorns in a cheesecloth",
-    "mixed whole peppercorns"
+    "mixed whole peppercorns",
+    "whole peppercorns, mixed"
    ],
    "exact_only": [],
    "violates": [],
@@ -29937,7 +29950,8 @@
     "lamb leg",
     "shank half of a butterflied leg of lamb",
     "boned leg of lamb",
-    "rolled boneless leg of lamb"
+    "rolled boneless leg of lamb",
+    "lamb leg, boneless"
    ],
    "exact_only": [],
    "violates": [],
@@ -29961,7 +29975,8 @@
     "boneless pork loin roast",
     "lean pork loin",
     "pork loin trimmed of excess fat and silver skin",
-    "boneless center-cut pork loin"
+    "boneless center-cut pork loin",
+    "pork loin roast, boneless"
    ],
    "exact_only": [],
    "violates": [],
@@ -35918,7 +35933,8 @@
     "10-12 pound whole brisket",
     "brisket",
     "lean brisket of beef",
-    "beef brisket meat"
+    "beef brisket meat",
+    "beef brisket, flat cut boneless"
    ],
    "exact_only": [],
    "violates": [],
@@ -36374,7 +36390,8 @@
    },
    "aliases": [
     "Italian bread loaf",
-    "seeded Italian-style loaves"
+    "seeded Italian-style loaves",
+    "Italian bread"
    ],
    "exact_only": [],
    "violates": [
@@ -38507,7 +38524,8 @@
    "aliases": [
     "white hominy",
     "dried samp",
-    "canned hominy"
+    "canned hominy",
+    "hominy, canned"
    ],
    "exact_only": [],
    "violates": [],
@@ -39434,7 +39452,8 @@
     "dried pearled barley",
     "pearl barley",
     "barley",
-    "well-washed medium pearl barley"
+    "well-washed medium pearl barley",
+    "pearled barley, quick-cooking"
    ],
    "exact_only": [],
    "violates": [
@@ -40814,7 +40833,8 @@
     "jasmine green tea bag",
     "Twinings Herbal Unwind tea",
     "plain tea bags",
-    "unflavored black tea bags"
+    "unflavored black tea bags",
+    "Earl Grey tea bag"
    ],
    "exact_only": [],
    "violates": [],
@@ -41746,7 +41766,8 @@
     "standing rib roast": 1
    },
    "aliases": [
-    "first-cut beef standing rib roast"
+    "first-cut beef standing rib roast",
+    "beef ribeye roast (prime rib), bone-in"
    ],
    "exact_only": [],
    "violates": [],
@@ -44824,7 +44845,9 @@
    "names": {
     "bone-in pork loin roast": 1
    },
-   "aliases": [],
+   "aliases": [
+    "rack of pork, chine bone removed"
+   ],
    "exact_only": [],
    "violates": [],
    "source": "curated",
@@ -46069,7 +46092,8 @@
     "dried marjoram": 1
    },
    "aliases": [
-    "marjoram"
+    "marjoram",
+    "marjoram, dried"
    ],
    "exact_only": [],
    "violates": [],
@@ -52316,7 +52340,8 @@
     "eye of round roast": 1
    },
    "aliases": [
-    "boneless eye"
+    "boneless eye",
+    "beef eye of round roast"
    ],
    "exact_only": [],
    "violates": [],
@@ -61676,11 +61701,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    1
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2699 (pearled barley); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "3988": {
    "name": "whole peppercorns, mixed",
@@ -61689,11 +61719,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 1784 (whole black peppercorns); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "3989": {
    "name": "beef ribeye roast, boneless",
@@ -61702,11 +61733,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "3990": {
    "name": "pudding mix (cook & serve), butterscotch-flavor",
@@ -61715,11 +61749,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "3991": {
    "name": "apple pie filling",
@@ -61728,11 +61763,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "3992": {
    "name": "cinnamon candies",
@@ -61741,11 +61777,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "3993": {
    "name": "strawberry pie filling",
@@ -61754,11 +61793,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "3994": {
    "name": "beef eye of round roast",
@@ -61767,11 +61807,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 3442 (eye of round roast); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "3995": {
    "name": "shredded cheese, nacho blend",
@@ -61780,11 +61823,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "dairy"
+   ]
   },
   "3996": {
    "name": "beef ribeye roast (prime rib), bone-in",
@@ -61793,11 +61841,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2833 (standing rib roast); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "3997": {
    "name": "mint chocolate chip ice cream",
@@ -61806,11 +61857,17 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "dairy",
+    "not_paleo"
+   ]
   },
   "3998": {
    "name": "chocolate pie crust, ready-to-use",
@@ -61819,11 +61876,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    1
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "3999": {
    "name": "hominy, canned",
@@ -61832,11 +61894,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2648 (hominy); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "4000": {
    "name": "boneless beef chuck short ribs (country style)",
@@ -61845,11 +61910,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4001": {
    "name": "beef stock",
@@ -61858,11 +61926,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 1064 (beef broth); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4002": {
    "name": "chopped walnuts",
@@ -61871,11 +61942,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    6
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 272 (walnuts); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "4003": {
    "name": "gelatin dessert mix, raspberry-flavored",
@@ -61884,11 +61958,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4004": {
    "name": "vanilla yogurt",
@@ -61897,11 +61974,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "dairy"
+   ]
   },
   "4005": {
    "name": "vanilla coffee creamer",
@@ -61910,11 +61992,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "dairy"
+   ]
   },
   "4006": {
    "name": "Earl Grey tea bag",
@@ -61923,11 +62010,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2781 (black tea bags); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "4007": {
    "name": "beef round tip roast",
@@ -61936,11 +62024,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4008": {
    "name": "lamb leg, boneless",
@@ -61949,11 +62040,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2162 (boneless lamb leg); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4009": {
    "name": "garlic aioli",
@@ -61962,11 +62056,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    11
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 1190 (Best Foods® or Hellmann's® Garlic Mayo Aioli Dip & Spread); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "egg"
+   ]
   },
   "4010": {
    "name": "roasted garlic sauce condiment",
@@ -61975,11 +62074,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    11
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "egg"
+   ]
   },
   "4011": {
    "name": "baby fingerling potatoes",
@@ -61988,11 +62092,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    10
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 238 (new potatoes); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "4012": {
    "name": "triple cream brie cheese wheel",
@@ -62001,11 +62110,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 1200 (brie cheese); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "dairy"
+   ]
   },
   "4013": {
    "name": "beef brisket, flat cut boneless",
@@ -62014,11 +62128,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2506 (beef brisket); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4014": {
    "name": "beef round rump roast, boneless",
@@ -62027,11 +62144,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 1616 (beef bottom round roast, boneless); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4015": {
    "name": "beefsteak (or hothouse) tomato",
@@ -62040,11 +62160,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    10
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 260 (tomatoes); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "4016": {
    "name": "marjoram, dried",
@@ -62053,11 +62176,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 3082 (dried marjoram); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "4017": {
    "name": "pork loin roast, boneless",
@@ -62066,11 +62190,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2163 (boneless pork loin); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4018": {
    "name": "plant-based mayonnaise",
@@ -62079,11 +62206,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 340 (vegan mayonnaise); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "4019": {
    "name": "Maille® Dijon Originale traditional Dijon mustard",
@@ -62092,11 +62222,15 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    13,
+    14
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 117 (Dijon mustard); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": []
   },
   "4020": {
    "name": "rack of pork, chine bone removed",
@@ -62105,11 +62239,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 3012 (bone-in pork loin roast); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "meat"
+   ]
   },
   "4021": {
    "name": "protein shake, chocolate flavored",
@@ -62118,11 +62255,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    2
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review)",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "dairy"
+   ]
   },
   "4022": {
    "name": "Italian bread",
@@ -62131,11 +62273,16 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [
+    1
+   ],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-13"
+   "note": "decided by the user 2026-12-13 (weekly Albertsons review) - merged into 2532 (Italian-style bread loaf); lines re-pointed there",
+   "added": "2026-12-13",
+   "diet_flags": [
+    "not_paleo"
+   ]
   }
  }
 }
