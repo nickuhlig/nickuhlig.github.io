@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built": "2026-12-13",
+  "built": "2026-12-21",
   "sources": [
    "USDA FoodData Central, SR Legacy (2018). Public domain.",
    "Health Canada, Canadian Nutrient File 2015. Open Government Licence - Canada.",
@@ -15624,6 +15624,11 @@
    "ref": "recipe:off-shamrock-chocolate-protein",
    "note": "chocolate protein milk (Shamrock Farms label)",
    "flag": true
+  },
+  "4026": {
+   "ref": "sr:2644293",
+   "note": "canned black-eyed peas -> Foundation 'canned, sodium added, drained and rinsed' (drained solids); the recipes use drained peas, so the 60% drained yield of the can applies",
+   "flag": false
   }
  },
  "composites": {
@@ -166054,6 +166059,54 @@
     }
    ]
   },
+  "sr:2644293": {
+   "name": "Blackeye pea, canned, sodium added, drained and rinsed",
+   "source": "sr",
+   "tier": 1,
+   "per_100g": {
+    "ash": 0.9931,
+    "water": 71.62,
+    "carbs": 19.1659,
+    "starch": 13.55,
+    "fat": 1.296,
+    "protein": 6.925,
+    "calcium": 27.78,
+    "copper": 0.2846,
+    "iron": 1.084,
+    "magnesium": 27.26,
+    "manganese": 0.2224,
+    "phosphorus": 83.03,
+    "potassium": 138.1,
+    "sodium": 226.7,
+    "zinc": 0.655,
+    "energy": 116.0
+   },
+   "quality": {
+    "ash": "measured",
+    "water": "measured",
+    "carbs": "calculated",
+    "starch": "measured",
+    "fat": "measured",
+    "protein": "calculated",
+    "calcium": "measured",
+    "copper": "measured",
+    "iron": "measured",
+    "magnesium": "measured",
+    "manganese": "measured",
+    "phosphorus": "measured",
+    "potassium": "measured",
+    "sodium": "measured",
+    "zinc": "measured",
+    "energy": "calculated"
+   },
+   "portions": [
+    {
+     "amount": 1.0,
+     "unit": "RACC",
+     "grams": 130.0
+    }
+   ]
+  },
   "ciqual:1021": {
    "name": "Blackcurrant liqueur",
    "source": "ciqual",
@@ -232021,6 +232074,10 @@
   },
   "3992": {
    "density": 0.85
+  },
+  "4026": {
+   "drained": 0.6,
+   "density": 0.72
   }
  },
  "corrections": {

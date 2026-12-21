@@ -107,7 +107,8 @@ COUNT_FORMS["packages"] = COUNT_FORMS["package"]                  # "2 (16-ounce
 ADVERB_OR_PREP_WORDS = {"sliced", "chopped", "diced", "minced", "grated", "shredded", "crushed", "peeled", "trimmed",
                         "halved", "quartered", "cubed", "torn", "cored", "seeded", "drained", "rinsed", "thinly", "thickly",
                         "finely", "roughly", "coarsely", "very", "freshly", "lightly", "firmly", "loosely", "skin-on",
-                        "boneless", "skinless", "fresh", "ripe", "cooked", "raw", "frozen", "packed", "heaping", "level", "squeezed"}
+                        "boneless", "skinless", "fresh", "ripe", "cooked", "raw", "frozen", "packed", "heaping", "level", "squeezed",
+                        "unpeeled", "zested", "juiced", "unseeded"}
 
 
 # --- number helpers ----------------------------------------------------------------------------------------------
@@ -308,7 +309,8 @@ def normalize_raw(raw: str) -> str:
     s = re.sub(r"\s*[—–]\s*(?:for dry hopping[^,]*|\d+\s+minutes?)$", "", s, flags=re.I)                    # "Centennial Hops—60 minutes"
     s = re.sub(r"\b(\w+)-\s+or\s+\w+-(\w+)\b", r"\1-\2", s)                                               # "oil- or salt-packed" -> "oil-packed"
     s = re.sub(r"\b(torn|cubed|diced|crumbled)\s+pieces\s+of\s+", "", s, flags=re.I)                         # "6 cups torn pieces of babka"
-    s = re.sub(r"\b(tablespoons?|teaspoons?|cups?|ounces?|pounds?|grams?|pieces?|slices?|strips?|cans?|jars?|\d|\))\s+(dark|unripe|whole|blanched|fine|coarse|dry|bone-in|boneless|skin-on|skin on|skinless|creamy|crunchy|smooth|full-fat|low-fat|nonfat|reduced-fat|plump|pure|thick-cut|thin-cut|thick cut|unsalted|salted|unsweetened|sweetened|plain|ripe|firm|mild|spicy|lean|crusty|fresh|dried|frozen|canned|good-quality|high-quality|mixed|assorted|unflavored|low-protein|short)\s*,\s+(?=[a-z])", r"\1 \2 ", s, flags=re.I)   # "3 tablespoons creamy, unsweetened peanut butter"
+    s = re.sub(r"\bred,\s*ripe,?\s+(firm\s+)?(?=[a-z])", lambda m: f"{'firm ' if m.group(1) else ''}ripe ", s, flags=re.I)       # "4 red, ripe, firm tomatoes" -> "firm ripe tomatoes"
+    s = re.sub(r"\b(tablespoons?|teaspoons?|cups?|ounces?|pounds?|grams?|pieces?|slices?|strips?|cans?|jars?|\d|\))\s+(dark|unripe|whole|blanched|fine|coarse|dry|red|jarred|unbleached|unpeeled|ground|bone-in|boneless|skin-on|skin on|skinless|creamy|crunchy|smooth|full-fat|low-fat|nonfat|reduced-fat|plump|pure|thick-cut|thin-cut|thick cut|unsalted|salted|unsweetened|sweetened|plain|ripe|firm|mild|spicy|lean|crusty|fresh|dried|frozen|canned|good-quality|high-quality|mixed|assorted|unflavored|low-protein|short)\s*,\s+(?=[a-z])", r"\1 \2 ", s, flags=re.I)   # "3 tablespoons creamy, unsweetened peanut butter"
     s = re.sub(r"\s*\*+\s*$", "", s)                                                                                          # "falernum*"
     s = re.sub(r"\s*\([^()]*\([^()]*\)[^()]*\b(?:bags?|packages?|cans?|jars?|containers?|boxes?)\)", "", s, flags=re.I)        # "(two 5.2-ounce (150g) bags)", "(2 (8-ounce) packages)"
     s = re.sub(r"^(?:a\s+few|few|several)\s+(?=(?:dash|dashes|drops?|pinch|pinches|splash|splashes|shakes?|sprigs?|grinds?|leaves)\b)", "3 ", s, flags=re.I)   # "Several dashes hot sauce", "Few shakes salt"
@@ -328,12 +330,25 @@ def normalize_raw(raw: str) -> str:
     s = re.sub(r"^(?=(?:teaspoons?|tablespoons?|cups?)\s+\S)", "1 ", s, flags=re.I)                                           # "teaspoon tomato paste": the page left out the 1
     s = re.sub(rf"^((?:{NUM})\s+(?:(?:tablespoons?|teaspoons?|cups?|pounds?|ounces?)\s+)?)((?:{PREP_VERBS})\s+or\s+(?:{PREP_VERBS}))\s+(.+)$",
                r"\1\3, \2", s, flags=re.I)                                                                                     # "1 tablespoon slivered or chopped fresh sage"
-    s = re.sub(r"^kernels\s+(?:cut\s+)?(?:from|of)\s+(\d+|an?|one)\s+ears?\s+(?:of\s+)?(?:(?:fresh|yellow|white|sweet)\s+)*corn\b",
+    s = re.sub(r"^((?:kernels|seeds|stems|shells)\s+(?:from|of)\s+\d+)\s+(?:large|medium|small)\s+or\s+\d+\s+(?:large|medium|small)\s+", r"\1 ", s, flags=re.I)   # "Kernels from 1 large or 2 small ears corn"
+    s = re.sub(r"^kernels\s+(?:cut\s+)?(?:from|of)\s+(\d+|an?|one)\s+(?:(?:large|medium|small|cooked)\s+)*ears?\s+(?:of\s+)?(?:(?:fresh|yellow|white|sweet)\s+)*corn\b",
                lambda m: f"{1 if not m.group(1)[0].isdigit() else m.group(1)} ears corn, kernels cut off", s, flags=re.I)   # "Kernels from 4 ears corn", "Kernels from 1 ear of yellow corn"
-    s = re.sub(r"^(?:the\s+)?seeds\s+(?:from|of)\s+(\d+|an?|one)\s+(pomegranates?)\b", lambda m: f"{1 if not m.group(1)[0].isdigit() else m.group(1)} {m.group(2)}, seeds removed", s, flags=re.I)   # "Seeds from 1 pomegranate"
+    s = re.sub(r"^(?:the\s+)?seeds\s+(?:from|of)\s+(\d+|an?|one)\s+(?:(?:large|medium|small)\s+)?(pomegranates?)\b", lambda m: f"{1 if not m.group(1)[0].isdigit() else m.group(1)} {m.group(2)}, seeds removed", s, flags=re.I)   # "Seeds from 1 pomegranate"
     s = re.sub(r"^(shredded\s+|picked\s+)?meat\s+(?:from|of)\s+(\d+|an?|one)\s+([^,]+)",
                lambda m: f"{1 if not m.group(2)[0].isdigit() else m.group(2)} {m.group(3)}, meat {(m.group(1) or 'picked').strip().lower()} from the bone", s, flags=re.I)   # "Shredded meat from 1 smoked ham hock"
     s = re.sub(r"\b([A-Za-z]+)\s+or\s+other\s+(?:[a-z]+\s+){0,3}?(?:chil[ei]|chilli)\s+powder\b", r"\1 chile powder", s, flags=re.I)   # "Kashmiri or other mild red chile powder"
+    s = re.sub(r"^shells\s+from\s+([\d½¼¾⅓⅔ ]+\s+pounds?\s+(?:of\s+)?[^,(]*shrimp)\b", r"shrimp shells, from \1", s, flags=re.I)      # "Shells from 3 pounds medium shrimp"
+    s = re.sub(r"^(?:trimmed\s+)?stems\s+from\s+(\d+)\s+(bunch(?:es)?|pounds?)\s+(?:of\s+)?([^,(]+)", r"\1 \2 \3, stems only", s, flags=re.I)   # "Stems from 1 bunch dill"
+    s = re.sub(r"^(?:an?|1)\s+bouquet\s+garni\s+made\s+(?:with|of)\s+(.+)$", r"1 bouquet garni (\1)", s, flags=re.I)          # "A bouquet garni made with a bay leaf and ..."
+    s = re.sub(rf"^((?:{NUM})\s+(?:{PROSE_UNIT}))\s+((?:crumbled\s+)?dried)\s+or\s+((?:{NUM})\s+(?:{PROSE_UNIT}))\s+((?:chopped|minced)\s+)?fresh\s+([a-z]+)\b",
+               lambda m: f"{m.group(1)} {m.group(2)} {m.group(5)} or {m.group(3)} {m.group(4) or ''}fresh {m.group(5)}", s, flags=re.I)   # "1 teaspoon dried or 1 tablespoon chopped fresh oregano"
+    s = re.sub(rf"^((?:{NUM})\s+(?:{PROSE_UNIT})),\s+or\s+(?:1|one)\s+(?:package|envelope|packet),?\s+", r"\1 ", s, flags=re.I)     # "2 ½ teaspoons, or 1 package, dry yeast"
+    s = re.sub(rf"^({NUM})\s+pounds?\s+head\s+(?=[a-z])", r"1 (\1-pound) head ", s, flags=re.I)                               # "1 ½ pound head cauliflower"
+    s = re.sub(r"\bmedium-(?:to-)?large\b", "large", s, flags=re.I)                                                            # "3 medium-large heads"
+    s = re.sub(r"\b(?:skin-on\s+or\s+skinless|skinless\s+or\s+skin-on),?\s+(?=[a-z])", "", s, flags=re.I)                       # "boneless, skin-on or skinless salmon fillets": either will do
+    s = re.sub(r"\b((?:semisweet|bittersweet)\s+(?:or\s+(?:semisweet|bittersweet)\s+)?chocolate)\s+in\s+(small\s+|large\s+)?pieces\b", lambda m: f"{m.group(1)}, in {m.group(2) or ''}pieces", s, flags=re.I)
+    s = re.sub(r"^lots\s+of\s+", "", s, flags=re.I)                                                                            # "Lots of freshly ground black pepper"
+    s = re.sub(r"^(\d+(?:\s+to\s+\d+)?)\s+(?:very\s+)?(thin|thick)\s+(slices?)\s+(?:of\s+)?([^,(]+)", lambda m: f"{m.group(1)} {m.group(3)} {m.group(4).strip()}, cut {m.group(2).lower()}", s, flags=re.I)   # "12 thin slices baguette"
     s = re.sub(r"\bcourse\s+(?=(?:sea\s+|kosher\s+)?salt\b)", "coarse ", s, flags=re.I)                                   # "Course salt": a typo
     s = re.sub(r"\bmillil[ei]ters?\b", "milliliter", s, flags=re.I)
     s = re.sub(r"^(\d+)\s+(\d+)[- ]?(milliliter|ml|liter)\s+(bottles?|cans?|jars?)\b", r"\1 (\2 \3) \4", s, flags=re.I)   # "2 750-milliliter bottles light dessert wine"
@@ -1198,10 +1213,28 @@ ALIASES = {"ground black pepper": "black pepper", "ground white pepper": "white 
 LEADING_PREP_VERBS = ("chopped", "minced", "diced", "cubed", "quartered", "halved", "snipped", "seeded", "deseeded", "stemmed", "rinsed",
                       "julienned", "torn", "slivered", "sliced", "grated", "crumbled", "melted", "softened", "beaten", "whisked", "toasted",
                       "trimmed", "cored", "scrubbed", "cleaned", "mashed", "smashed", "crushed", "pureed", "puréed", "washed", "steamed",
-                      "boiled", "picked", "zested", "juiced", "cracked", "pounded", "pulverized", "scraped", "shaved", "peeled", "deveined", "sifted")
+                      "boiled", "picked", "zested", "juiced", "cracked", "pounded", "pulverized", "scraped", "shaved", "peeled", "deveined", "sifted", "drained", "unpeeled")
 # ... except where the prep word and the food make a product you buy that way (blanched almonds and hulled seeds are not on the list at all)
 LEADING_PREP_PRODUCTS = {"seeded": r"\b(?:breads?|rolls?|buns?|bagels?|raisins|crackers?)$", "crushed": r"^ice$", "cubed": r"^ice$",
                          "cracked": r"^ice$|\bwheat$", "shaved": r"katsuobushi|bonito", "toasted": r"\bsesame (?:seed )?oil$"}
+# a first option that is only an adjective: the food is in the other option ("skin-on or skinless salmon fillets")
+# "A or B <noun>" where A alone is another food than "A <noun>": cranberry beans, cashew butter, hazelnut flour, cherry preserves
+FORM_NOUNS = {"beans", "bean", "butter", "flour", "flours", "meal", "preserves", "jam", "jelly", "marmalade", "juice", "oil", "sauce", "paste", "vinegar",
+              "syrup", "milk", "powder", "seeds", "seed", "leaves", "liqueur", "brandy", "extract", "tea", "purée", "puree", "pulp", "zest", "peel",
+              "bread", "crumbs", "crackers", "noodles", "sorbet", "ice", "stock", "broth", "bones", "schnapps", "bitters", "greens", "sprouts", "blossoms",
+              "flowers", "chips", "salt", "sugar", "sausage", "sausages", "nectar", "cider", "honey", "molasses", "starch", "cream", "yogurt", "roe",
+              "liver", "livers", "stems", "tops", "shells", "eggs", "fat", "pie", "cake", "cookies", "muffins", "soup", "salsa", "relish", "chutney"}
+SOURCE_FOODS = {"almond", "apple", "apricot", "avocado", "banana", "barley", "beef", "beet", "blackberry", "blueberry", "buckwheat", "carrot", "cashew",
+                "celery", "cherry", "chestnut", "chicken", "chickpea", "clementine", "coconut", "corn", "cranberry", "currant", "duck", "elderberry", "fig",
+                "fish", "goose", "grape", "grapefruit", "guava", "hazelnut", "lamb", "lemon", "lime", "lychee", "macadamia", "mandarin", "mango", "meat",
+                "melon", "oat", "orange", "passion fruit", "peach", "peanut", "pear", "pecan", "pineapple", "pistachio", "plum", "pomegranate", "pork",
+                "quince", "quinoa", "raspberry", "rice", "rose", "rye", "sesame", "soy", "spelt", "strawberry", "sunflower", "tangerine", "tomato", "turkey",
+                "veal", "walnut", "watermelon"}
+FRAGMENT_WORDS = {"day", "old", "long", "coarse", "coarsely", "fine", "black", "red", "green", "white", "yellow", "brown", "dark", "light", "chopped", "sliced",
+                  "minced", "ground", "whole", "leaves", "dried", "fresh", "raw", "cooked", "large", "small", "medium", "thin", "thick", "salted", "unsalted",
+                  "roasted", "toasted", "smoked", "plain", "regular", "short", "drained"}
+OPTION_ADJECTIVES = {"skin-on", "bone-in", "jarred", "canned", "bottled", "refrigerated", "dried", "semisweet", "bittersweet", "persian",
+                     "ground", "wild", "imported", "regular", "homemade", "smoked"}
 _LEAD_ADVERBS = r"(?:very|finely|coarsely|roughly|thinly|thickly|freshly|lightly|slightly|well|evenly|fine|thin)"
 LEADING_PREP_RE = re.compile(
     rf"^((?:(?:{_LEAD_ADVERBS})\s+)*(?:{'|'.join(LEADING_PREP_VERBS)})(?:(?:\s*(?:,|and|or|,\s*and)\s*|\s+)(?:(?:{_LEAD_ADVERBS})\s+)*(?:{'|'.join(LEADING_PREP_VERBS)}))*)\s+(?=\S)", re.I)
@@ -1460,9 +1493,17 @@ class Resolver:
         if len(names) < 2 or self.known(carried) is not None:
             return carried
         bare = re.split(r"\s+or\s+", re.split(r",|\bsuch as\b", name)[0].strip())[0].strip()
-        head = names[-1].split()[-1] if names[-1].split() else ""
-        for cand in (bare, f"{bare} {head}" if head and not bare.lower().endswith(head.lower()) else None):
+        last = names[-1].split()
+        tails = [" ".join(last[i:]) for i in range(1, len(last))]          # "white Swiss chard" -> "Swiss chard", "chard"
+        cands = [bare, *(f"{bare} {t}" for t in tails)]
+        if len(bare.split()) == 1 and (bare.lower() in LEADING_ADJECTIVES | OPTION_ADJECTIVES):
+            cands = [*(f"{bare} {t}" for t in tails), *tails[:1]]                # "red or white Swiss chard" -> "Swiss chard"
+        head = last[-1].lower() if last else ""
+        for cand in cands:
             if cand and cand != carried:
+                if cand == bare and (head in FORM_NOUNS and re.sub(r"^(?:fresh|cooked|raw|dried)\s+", "", bare.lower()) in SOURCE_FOODS
+                                     or set(re.split(r"[\s-]+", bare.lower())) <= FRAGMENT_WORDS):
+                    continue                                                 # "cashew or other nut butter" is not cashews
                 rest, _ = self.split_leading_prep(cand)
                 if self.known(rest) is not None:
                     return cand

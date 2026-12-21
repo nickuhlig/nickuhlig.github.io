@@ -24206,7 +24206,8 @@
     "ripe yellow plantains with black spots",
     "ripe plantain",
     "ripe sweet plantains",
-    "yellow plantain"
+    "yellow plantain",
+    "plantain (very soft, ripe & black in color)"
    ],
    "exact_only": [],
    "violates": [],
@@ -30565,8 +30566,8 @@
    },
    "aliases": [
     "dried black-eyed peas",
-    "canned black-eyed peas",
-    "fresh field peas"
+    "fresh field peas",
+    "black eyed peas"
    ],
    "exact_only": [],
    "violates": [],
@@ -55703,7 +55704,8 @@
    },
    "aliases": [
     "dry mint",
-    "crushed dried mint leaves"
+    "crushed dried mint leaves",
+    "mint, dried"
    ],
    "exact_only": [],
    "violates": [],
@@ -62292,11 +62294,14 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-20"
+   "note": "decided by the user 2026-12-21 (weekly Albertsons review) - merged into 2199 (black-eyed peas); lines re-pointed there",
+   "added": "2026-12-20",
+   "diet_flags": [
+    "not_paleo"
+   ]
   },
   "4024": {
    "name": "plantain (very soft, ripe & black in color)",
@@ -62305,11 +62310,12 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-20"
+   "note": "decided by the user 2026-12-21 (weekly Albertsons review) - merged into 1860 (plantains); lines re-pointed there",
+   "added": "2026-12-20",
+   "diet_flags": []
   },
   "4025": {
    "name": "mint, dried",
@@ -62318,11 +62324,28 @@
    },
    "aliases": [],
    "exact_only": [],
-   "violates": null,
-   "source": "auto",
+   "violates": [],
+   "source": "curated",
    "recipes_seen": 0,
-   "note": null,
-   "added": "2026-12-20"
+   "note": "decided by the user 2026-12-21 (weekly Albertsons review) - merged into 3649 (dried mint); lines re-pointed there",
+   "added": "2026-12-20",
+   "diet_flags": []
+  },
+  "4026": {
+   "name": "canned black-eyed peas",
+   "names": {
+    "canned black-eyed peas": 1
+   },
+   "aliases": [],
+   "exact_only": [],
+   "violates": [],
+   "source": "curated",
+   "recipes_seen": 0,
+   "note": "decided by the user 2026-12-21 (weekly Albertsons review) - the can lines of black-eyed peas, counted as drained canned peas",
+   "added": "2026-12-21",
+   "diet_flags": [
+    "not_paleo"
+   ]
   }
  }
 }
