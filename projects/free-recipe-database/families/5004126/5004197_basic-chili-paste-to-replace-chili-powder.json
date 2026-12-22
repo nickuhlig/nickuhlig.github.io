@@ -47,9 +47,10 @@
       "quantity": "2 small"
     },
     {
-      "ingredient_id": 3611,
-      "name": "whole rich",
-      "quantity": "3"
+      "ingredient_id": 2541,
+      "name": "whole rich, fruity dried chiles, such as ancho, mulato, negro or pasilla",
+      "quantity": "3",
+      "prep": "stems and seeds removed"
     },
     {
       "ingredient_id": 1618,
@@ -63,6 +64,12 @@
     }
   ],
   "instructions": [
+    {
+      "id": 0,
+      "kind": "prep",
+      "primary_message": "Remove the stems and seeds from the fruity dried chiles.",
+      "secondary_message": "3 whole rich, fruity dried chiles, such as ancho, mulato, negro or pasilla"
+    },
     {
       "id": 1,
       "primary_message": "Place chiles on a microwave-safe plate and microwave on high at 15-second intervals until hot, pliable, and toasted-smelling, about 30 seconds total.",
@@ -120,13 +127,10 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-10-25",
+    "date": "2026-12-21",
     "lines": 5,
     "counted": 5,
     "partial": false,
-    "stand_ins": [
-      "whole rich"
-    ],
     "estimated_share": 0.0,
     "omitted_fields": [
       "starch",

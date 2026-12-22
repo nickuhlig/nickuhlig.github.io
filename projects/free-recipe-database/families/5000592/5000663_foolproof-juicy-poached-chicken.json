@@ -60,8 +60,8 @@
       "quantity": ""
     },
     {
-      "ingredient_id": 2349,
-      "name": "vegetables of your choosing",
+      "ingredient_id": 2347,
+      "name": "vegetables of your choosing, such as onion, garlic, carrot, celery or scallion",
       "quantity": ""
     }
   ],
@@ -147,10 +147,13 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-10-25",
+    "date": "2026-12-21",
     "lines": 5,
     "counted": 3,
     "partial": false,
+    "not_counted": [
+      "vegetables of your choosing, such as onion, garlic, carrot, celery or scallion"
+    ],
     "estimated_share": 0.0
   },
   "schema_metadata": {

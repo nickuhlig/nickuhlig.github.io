@@ -22,7 +22,8 @@
     6
   ],
   "violated_restriction_ids": [
-    1
+    1,
+    10
   ],
   "variety_tag_ids": [
     37,
@@ -34,9 +35,10 @@
   "cookwares": [],
   "ingredients": [
     {
-      "ingredient_id": 2765,
-      "name": "best-quality",
-      "quantity": "0.68 kg"
+      "ingredient_id": 260,
+      "name": "best-quality, in-season fresh tomatoes",
+      "quantity": "0.68 kg",
+      "prep": "cored and diced"
     },
     {
       "ingredient_id": 1746,
@@ -70,8 +72,8 @@
     {
       "id": 0,
       "kind": "prep",
-      "primary_message": "Thinly slice the basil leaves into a chiffonade. Halve the garlic.",
-      "secondary_message": "15 large basil leaves\n3 medium cloves garlic"
+      "primary_message": "Core and dice the tomatoes. Thinly slice the basil leaves into a chiffonade. Halve the garlic.",
+      "secondary_message": "0.68 kg best-quality, in-season fresh tomatoes\n15 large basil leaves\n3 medium cloves garlic"
     },
     {
       "id": 1,
@@ -157,7 +159,7 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-11-15",
+    "date": "2026-12-21",
     "lines": 6,
     "counted": 5,
     "partial": false,

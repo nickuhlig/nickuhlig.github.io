@@ -19,10 +19,11 @@
     2,
     3,
     4,
-    5,
     6
   ],
-  "violated_restriction_ids": [],
+  "violated_restriction_ids": [
+    14
+  ],
   "variety_tag_ids": [
     44,
     45
@@ -63,7 +64,7 @@
       "prep": "juiced"
     },
     {
-      "ingredient_id": 3583,
+      "ingredient_id": 1786,
       "name": "Carpano Antica Formula",
       "quantity": "½ oz"
     },
@@ -87,13 +88,12 @@
     }
   ],
   "nutrition": {
-    "energy": 107.84,
-    "alcohol": 11.23,
-    "ash": 0.25,
-    "water": 65.72,
-    "carbs": 7.2,
+    "energy": 105.54,
+    "alcohol": 10.81,
+    "water": 65.26,
+    "carbs": 7.38,
     "fiber": 0.49,
-    "sugars": 2.0,
+    "sugars": 3.03,
     "fat": 0.21,
     "monounsaturated": 0.03,
     "polyunsaturated": 0.04,
@@ -102,27 +102,24 @@
     "saturated": 0.05,
     "transfats": 0.0,
     "cholesterol": 0.0,
-    "protein": 0.49,
+    "protein": 0.46,
     "b1_thiamine": 0.01,
     "b2_riboflavin": 0.01,
-    "b3_niacin": 0.21,
-    "b5_pantothenic_acid": 0.08,
+    "b3_niacin": 0.18,
     "b6_pyridoxine": 0.04,
     "b12_cobalamin": 0.0,
-    "choline": 7.93,
     "folate": 6.6,
     "vitamin_a": 0.0,
     "vitamin_c": 9.31,
     "vitamin_d": 0.0,
     "vitamin_e": 0.09,
-    "vitamin_k": 0.02,
     "copper": 0.1,
-    "sodium": 4.26,
-    "zinc": 0.1
+    "sodium": 6.77,
+    "zinc": 0.09
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-10-25",
+    "date": "2026-12-21",
     "lines": 5,
     "counted": 4,
     "partial": false,
@@ -131,6 +128,7 @@
     ],
     "estimated_share": 0.0,
     "omitted_fields": [
+      "ash",
       "caffeine",
       "starch",
       "fructose",
@@ -158,6 +156,9 @@
       "tryptophan",
       "tyrosine",
       "valine",
+      "b5_pantothenic_acid",
+      "choline",
+      "vitamin_k",
       "calcium",
       "iron",
       "magnesium",

@@ -47,12 +47,19 @@
       "quantity": "1 recipe"
     },
     {
-      "ingredient_id": 3071,
-      "name": "assorted fillings",
-      "quantity": "280 g"
+      "ingredient_id": 2347,
+      "name": "assorted fillings, such as raw salmon or tuna, cucumber, avocado and pickles",
+      "quantity": "280 g",
+      "prep": "cut into long strips no more than 1/2 inch wide"
     }
   ],
   "instructions": [
+    {
+      "id": 0,
+      "kind": "prep",
+      "primary_message": "Cut the assorted fillings into long strips no more than 1/2 inch wide.",
+      "secondary_message": "280 g assorted fillings, such as raw salmon or tuna, cucumber, avocado and pickles"
+    },
     {
       "id": 1,
       "primary_message": "Over a gas flame or in a 205°C (400°F) oven, toast the nori sheets until pliable, about 5 seconds.",
@@ -141,12 +148,12 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-11-01",
+    "date": "2026-12-21",
     "lines": 3,
     "counted": 3,
     "partial": false,
     "stand_ins": [
-      "assorted fillings"
+      "assorted fillings, such as raw salmon or tuna, cucumber, avocado and pickles, cut into long strips no more than 1/2 inch wide"
     ],
     "estimated_share": 0.0,
     "omitted_fields": [

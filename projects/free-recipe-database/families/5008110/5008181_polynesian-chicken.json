@@ -16,10 +16,7 @@
   "rating_count": 5,
   "allowed_type_ids": [
     1,
-    2,
-    3,
-    4,
-    6
+    3
   ],
   "violated_restriction_ids": [
     1,
@@ -65,9 +62,10 @@
       "quantity": "⅔ cup"
     },
     {
-      "ingredient_id": 2710,
-      "name": "boneless skinless",
-      "quantity": "0.45 kg"
+      "ingredient_id": 44,
+      "name": "boneless skinless chicken breast",
+      "quantity": "0.45 kg",
+      "prep": "trimmed of visible fat, cut into 1-inch cubes"
     },
     {
       "ingredient_id": 1007,
@@ -118,8 +116,8 @@
     {
       "id": 0,
       "kind": "prep",
-      "primary_message": "Grate the ginger. Chop the red onion. Chop the red bell pepper. Drain the Pineapple chunks.",
-      "secondary_message": "1 (4 cm) knob ginger root\n1 medium red onion\n1 red bell pepper\nPineapple chunks, from 20 ounce can"
+      "primary_message": "Trim the chicken breast of visible fat, then cut it into 1-inch cubes. Grate the ginger. Chop the red onion. Chop the red bell pepper. Drain the Pineapple chunks.",
+      "secondary_message": "0.45 kg boneless skinless chicken breast\n1 (4 cm) knob ginger root\n1 medium red onion\n1 red bell pepper\nPineapple chunks, from 20 ounce can"
     },
     {
       "id": 1,
@@ -184,7 +182,7 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-10-27",
+    "date": "2026-12-21",
     "lines": 15,
     "counted": 14,
     "partial": false,

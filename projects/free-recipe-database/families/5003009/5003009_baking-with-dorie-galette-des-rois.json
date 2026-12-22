@@ -32,7 +32,13 @@
   "cuisine_tag_ids": [],
   "recipe_category_id": null,
   "kid_friendly": false,
-  "cookwares": [],
+  "cookwares": [
+    {
+      "id": null,
+      "name": "trinket",
+      "slug": "trinket"
+    }
+  ],
   "ingredients": [
     {
       "ingredient_id": 2843,
@@ -58,11 +64,6 @@
       "ingredient_id": 121,
       "name": "egg",
       "quantity": "1 large"
-    },
-    {
-      "ingredient_id": 3608,
-      "name": "trinket",
-      "quantity": "1"
     },
     {
       "ingredient_id": 115,
@@ -273,8 +274,8 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-10-25",
-    "lines": 18,
+    "date": "2026-12-21",
+    "lines": 17,
     "counted": 16,
     "partial": true,
     "missing": [

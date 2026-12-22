@@ -17,10 +17,10 @@
   "allowed_type_ids": [
     1,
     3,
-    5,
     7
   ],
   "violated_restriction_ids": [
+    1,
     10
   ],
   "variety_tag_ids": [
@@ -78,9 +78,10 @@
       "quantity": "2 cups"
     },
     {
-      "ingredient_id": 2767,
-      "name": "cubed, with crust",
-      "quantity": "8 cups"
+      "ingredient_id": 1012,
+      "name": "stale Portuguese bread or baguette, with crust",
+      "quantity": "8 cups",
+      "prep": "cubed or torn"
     },
     {
       "ingredient_id": 359,
@@ -102,8 +103,8 @@
     {
       "id": 0,
       "kind": "prep",
-      "primary_message": "Quarter the dry-cured Spanish style chorizo lengthwise, then thinly slice it. Finely dice the yellow onion. Crush the garlic. Mince the serrano chile.",
-      "secondary_message": "113 g dry-cured Spanish style chorizo\n1 medium yellow onion\n6 medium cloves garlic\n1 small serrano chile"
+      "primary_message": "Quarter the dry-cured Spanish style chorizo lengthwise, then thinly slice it. Finely dice the yellow onion. Crush the garlic. Mince the serrano chile. Cube or tear the stale Portuguese bread.",
+      "secondary_message": "113 g dry-cured Spanish style chorizo\n1 medium yellow onion\n6 medium cloves garlic\n1 small serrano chile\n8 cups stale Portuguese bread or baguette, with crust"
     },
     {
       "id": 1,
@@ -168,12 +169,12 @@
   },
   "nutrition_meta": {
     "source": "calculated",
-    "date": "2026-11-15",
+    "date": "2026-12-21",
     "lines": 10,
     "counted": 6,
     "partial": true,
     "missing": [
-      "cubed, with crust"
+      "stale Portuguese bread or baguette, with crust, cubed or torn"
     ],
     "not_counted": [
       "Water",
@@ -232,7 +233,7 @@
   "source": "seriouseats",
   "backfill_bonus_fields": null,
   "description": "Sort of like congee, but from Portugal and made with stale bread instead of rice, this deeply satisfying soup (it's really more like a porridge) is rich with garlic, olive oil, cilantro, chorizo, and a softly poached egg.",
-  "notes": "Optional or for serving: 3/4 cup loosely packed cilantro leaves and tender stems, minced and divided, plus leaves for garnish; 4 large foolproof poached eggs or sous-vide poached eggs (optional); Thinly sliced scallions, for garnish\n\nOptional substitutions: chicken stock → store-bought low-sodium chicken broth; cubed → torn stale Portuguese bread or baguette\n\nNotes: The exact amount of liquid you will need to add to the bread and the time it will take to break down will vary depending on the type of bread and how stale it is.",
+  "notes": "Optional or for serving: 3/4 cup loosely packed cilantro leaves and tender stems, minced and divided, plus leaves for garnish; 4 large foolproof poached eggs or sous-vide poached eggs (optional); Thinly sliced scallions, for garnish\n\nOptional substitutions: chicken stock → store-bought low-sodium chicken broth; stale Portuguese bread → stale baguette\n\nNotes: The exact amount of liquid you will need to add to the bread and the time it will take to break down will vary depending on the type of bread and how stale it is.",
   "author": [
     "Daniel Gritzer"
   ],
