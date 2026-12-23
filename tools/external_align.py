@@ -338,6 +338,9 @@ def normalize_raw(raw: str) -> str:
     s = ADJECTIVE_RUN_RE.sub(lambda m: m.group(1) + m.group(2).replace(",", "") + " ", s)                                    # "1 cup drained, crushed canned tomatoes"
     s = re.sub(r"\bred,\s*ripe,?\s+(firm\s+)?(?=[a-z])", lambda m: f"{'firm ' if m.group(1) else ''}ripe ", s, flags=re.I)       # "4 red, ripe, firm tomatoes" -> "firm ripe tomatoes"
     s = re.sub(r"\b(tablespoons?|teaspoons?|cups?|ounces?|pounds?|grams?|pieces?|slices?|strips?|cans?|jars?|\d|\))\s+(dark|unripe|whole|blanched|fine|coarse|dry|red(?!,\s*(?:orange|green|yellow|black|purple|white|rose|hot)\b)|jarred|unbleached|unpeeled|ground|bone-in|boneless|skin-on|skin on|skinless|creamy|crunchy|smooth|full-fat|low-fat|nonfat|reduced-fat|plump|pure|thick-cut|thin-cut|thick cut|unsalted|salted|unsweetened|sweetened|plain|ripe|firm|mild|spicy|lean|crusty|fresh|dried|frozen|canned|good-quality|high-quality|mixed|assorted|unflavored|low-protein|short)\s*,\s+(?=[a-z])", r"\1 \2 ", s, flags=re.I)   # "3 tablespoons creamy, unsweetened peanut butter"
+    s = re.sub(r"\bfresh\s+((?:(?:finely|coarsely|roughly)\s+)?(?:chopped|minced))\s+coriander\b(?!\s+(?:seeds?|powder|roots?|leaves))", r"\1 fresh coriander", s, flags=re.I)
+    s = re.sub(r"\b((?:bunch(?:es)?|sprigs?|handfuls?|chopped|minced)\s+(?:of\s+)?)coriander\b(?!\s+(?:seeds?|powder|roots?|leaves))", r"\1fresh coriander", s, flags=re.I)    # "2 sprigs coriander": the herb (cilantro), not the ground spice
+    s = re.sub(r"\b(?<!ground )(?<!fresh )coriander(?=,\s+(?:(?:finely|coarsely|roughly|freshly)\s+)?(?:chopped|minced|including roots|leaves)\b)", "fresh coriander", s, flags=re.I)
     s = re.sub(r"\s*\*+\s*$", "", s)                                                                                          # "falernum*"
     s = re.sub(r"\s*\([^()]*\([^()]*\)[^()]*\b(?:bags?|packages?|cans?|jars?|containers?|boxes?)\)", "", s, flags=re.I)        # "(two 5.2-ounce (150g) bags)", "(2 (8-ounce) packages)"
     s = re.sub(r"^(?:a\s+few|few|several)\s+(?=(?:dash|dashes|drops?|pinch|pinches|splash|splashes|shakes?|sprigs?|grinds?|leaves)\b)", "3 ", s, flags=re.I)   # "Several dashes hot sauce", "Few shakes salt"
@@ -532,7 +535,7 @@ def split_plus_clause(raw: str) -> list[str]:
         return [raw]
     words_first = set(re.findall(r"[a-z]+", first.name.lower()))
     words_second = re.findall(r"[a-z]+", second.name.lower())
-    if not second.name or second.name.lower() in ("divided", "more", "extra") or re.match(r"(?:and\s+)?more\b|(?:an?\s+)?(?:pinch|dash|splash|little)$", second.name.lower()) or re.match(r"(?:for|to|if|as|so)\b", second.name.lower()):   # "sugar, plus a pinch": one line
+    if not second.name or second.name.lower() in ("divided", "more", "extra") or re.match(r"(?:and\s+)?more\b|(?:an?\s+)?(?:pinch|dash|splash|little)$|(?:an?\s+)?(?:little|bit|touch|tad)\s+(?:more|extra)\b", second.name.lower()) or re.match(r"(?:for|to|if|as|so)\b", second.name.lower()):   # "sugar, plus a pinch": one line
         return [raw]
     if second.name and second.name.lower() in ("whites", "white", "yolks", "yolk") and re.search(r"\beggs?\b", first.name, re.I):
         return [before, re.sub(r"\b(whites?|yolks?)\b", r"egg \1", after, count=1, flags=re.I)]             # "3 eggs, separated, plus 3 whites"
@@ -652,6 +655,8 @@ def parse_line(raw: str) -> Line:
     line.name = re.sub(r"\s+", " ", head).strip(" .,;:")
     leading = []
     while prep.strip() and line.name and all(w in LEADING_ADJECTIVES for w in line.name.lower().split()):
+        if line.name.lower() == "orange" and line.amount is not None and not re.match(r"\s*(?:red|yellow|green|or)\b", prep, re.I):
+            break                                                                 # "1 orange, cut into quarters": the fruit, not a colour
         noun, _, rest = prep.strip().partition(",")                               # "cubed sweet, ripe mango, from 2 mangoes": the noun follows the comma
         prepish = lambda s: all(w in ADVERB_OR_PREP_WORDS or w.endswith("ly") for w in s.lower().split())
         if not noun.strip() or (prepish(noun) and not prepish(line.name)):
@@ -1823,8 +1828,9 @@ def line_key(raw: str) -> str:
 
 def load_overrides(library_dir: Path) -> dict:
     """external_line_overrides.csv (next to the registry): hand-written answers for one-off ingredient lines the parser
-    can't read. Columns: raw_line, kind (ingredient | cookware | drop | note | substitution | sub_recipe), name, match_as (the master entry), us_quantity,
-    metric_quantity (blank = same as US). Several rows with the same raw_line give several ingredients."""
+    can't read. Columns: raw_line, kind (ingredient | cookware | drop | note | substitution | sub_recipe | rewrite), name, match_as (the master entry), us_quantity,
+    metric_quantity (blank = same as US). Several rows with the same raw_line give several ingredients.
+    kind "rewrite": name is the same line in words the parser can read (its amounts are parsed as usual); match_as only if it must be forced."""
     path = library_dir / OVERRIDES_FILENAME
     table: dict[str, list] = {}
     if path.exists():
@@ -1862,6 +1868,106 @@ def single_amount_line(ing: dict, units: str) -> dict:
     return ing
 
 
+# --- a second try for lines that would be left unread -------------------------------------------------------------------------------
+# These rewrites are bolder than normalize_raw's, so they are only tried on a line whose name came out as a fragment ("1 4 ½ pound duck"
+# -> name "4"), and only kept when every part of the rewritten line can then be read. A line that already works never gets here.
+_SIZE = rf"{NUM}(?:\s*-?\s*(?:to|or|-|–)\s*-?\s*{NUM})?"
+_SIZE_UNIT = r"(?:ounce|oz|pound|pint|quart|gram|milliliter|ml|kilogram|liter|inch|cup|rib|chop|bone)"
+_AMOUNT_UNIT = rf"{NUM}(?:{RANGE_SEP}{NUM})?\s*(?:\(packed\)\s*)?(?:packed\s+)?(?:{PROSE_UNIT}|grams?|g)(?:\s*\([^()]*\))?"
+_WORD_NUMBERS = {"one": "1", "two": "2", "three": "3", "four": "4", "six": "6"}
+_COLOURS = r"(?:red|yellow|green|orange)"
+
+
+def _fruit_part(m: re.Match) -> str:
+    """'Zest and juice of 2 fresh limes, plus ...' -> '2 limes, zested and juiced, plus ...'."""
+    what = m["what"].lower()
+    part = " and ".join(w for w, on in (("zested", re.search(r"zest|peel|rind|skin", what)), ("juiced", "juice" in what)) if on)
+    n = {"one": "1", "two": "2", "half a": "½", "half an": "½", "one-half of a": "½"}.get(m["n"].lower(), m["n"])
+    return f"{n} {'oranges' if m['fruit'].lower() == 'orange' else m['fruit']}, {part}{m['rest']}"
+
+
+def _pastry_shell(m: re.Match) -> str:
+    return f"{m['n'] or 1} ({m['size']}-inch) {m['food']}, {m['adj'].strip().lower()}{m['rest']}"
+
+
+def _size_bracket(m: re.Match) -> str:
+    size = re.sub(r"\s*-?\s*(?:to|or|-|–)\s*-?\s*(?=[\d" + VG + r"])", "- to ", m["size"], count=1)
+    return f"{m['n']} ({size}-{m['unit'].lower()}) {m['adj'] or ''}"
+
+
+SECOND_TRY = [(re.compile(p, re.I), r) for p, r in (
+    (r"[\u200b\ufeff]", ""),
+    (r"^(?:about\s+)?(?:half|½)\s+of\s+(?:an?\s+)?(?=[\d" + VG + r"])", "½ "),                                       # "½ of a 14-ounce block firm tofu"
+    (r"^(?:an?|one)\s+(?=\d)", "1 "),                                                                                   # "A 28-ounce can plum tomatoes"
+    (r"^(?=\d+-(?:ounce|milliliter|ml|pound)\b\.?\s+(?:can|bottle|jar|bag|box|package))", "1 "),                        # "750-milliliter bottle Cognac"
+    (rf"^(?P<what>[^,(\d{VG}]*?\b(?:juice|zest|zested|peel|peels|rind|rinds|skin)\b[^,(\d{VG}]*?)\s+(?:of|from)\s+(?P<n>{NUM}(?:\s+(?:or|to)\s+{NUM})?|one-half\s+of\s+a|half\s+an?|one|two)\s+"
+     r"(?:(?:freshly\s+squeezed|fresh|large|small|medium(?:-size)?|organic|whole|navel|juiced|1)\s+)*(?P<fruit>(?:[a-z]+\s+)?(?:lemon|lime|orange|tangerine|pomelo|grapefruit)s?)\b(?P<rest>.*)$", _fruit_part),   # "Juice of 1 blood orange"
+    (r"^((?:" + NUM + r")\s+(?:(?:small|medium|large)\s+)?orange),\s*", r"\1s, "),                                        # "1 orange, peeled and diced": 'orange' alone is read as a colour
+    (r"^(?:an?\s+|1\s+)?(?:large\s+)?(?:bouquet\s+garni|herb\s+bouquet|herb\s+bundle|sachet(?=\s+of\s+1\s+bay))\s*(?:in\s+cheesecloth\s+)?(?:consisting\s+of|made\s+(?:of|with)|of|:)\s*", "1 bouquet garni, "),
+    (rf"^(?:(?P<n>{NUM})\s+)?(?P<adj>(?:(?:an?|fully|partly|half-cooked|prepared|unbaked|baked|deep|single)\s+)+)(?P<size>{_SIZE})-inch\s+(?P<food>[^,(]+)(?P<rest>.*)$", _pastry_shell),   # "1 fully baked 9-inch tart crust"
+    (r"\s+plus\s+(?=(?:some|a\s+little|a\s+pinch|enough|salt|oil|butter|soft|softened|about|up\s+to|leaves)\b)", ", plus "),
+    (r"\b(ginger|crumbs|whites|yolks)\s+from\s+", r"\1, from "),                                                        # "1 tablespoon grated fresh ginger from a 2-inch piece"
+    (rf"^(?P<n>{NUM})(?!\s*[{VG}])\s+(?P<adj>(?:(?:boneless|ripe|live|trimmed|soft|fresh)\s+)?)(?P<size>{_SIZE})[\s-]*(?P<unit>{_SIZE_UNIT})s?\b\.?(?:-(?:thick|long|round))?[\s-]+(?=[a-z])", _size_bracket),   # "1 4 ½ pound duck"
+    (rf"^({NUM})\s+({NUM}\s*-?by-?\s*{NUM}(?:\s*-?by-?\s*{NUM})?)-?\s?inch\s+", r"\1 (\2-inch) "),                    # "12 1-by-3-inch strips dulse"
+    (r"\b100[ -]percent\s+", ""),
+    (r"\b(\d{1,2})[ -]percent\b", r"\1%"),                                                                             # "2 percent milk"
+    (rf"^({_AMOUNT_UNIT})\s*/\s*(?:about\s+)?{NUM}\s*(?:\([^()]*\)\s*)?[a-z]+\s+", r"\1 "),                            # "2 pints/about 4 cups cherry tomatoes"
+    (rf"^({_AMOUNT_UNIT}),?\s+less\s+(?={NUM}\s)", r"\1 minus "),                                                       # "½ cup less 1 tablespoon cider vinegar"
+    (rf"^({_AMOUNT_UNIT}),?\s+plus\s+({'|'.join(_WORD_NUMBERS)})\b(?!-)", lambda m: f"{m[1]} plus {_WORD_NUMBERS[m[2].lower()]}"),
+    (rf"^({_AMOUNT_UNIT}),?\s+plus\s+({NUM})-?\s*(?:{RANGE_SEP}{NUM})?\s*-?({PROSE_UNIT})(?!s\b)(?:\s*\([^()]*\))?,?\s*(?=[a-z])", r"\1 plus \2 \3 "),   # "3 tablespoons, plus ¼-cup, olive oil"; a range keeps its low end
+    (rf"^({_AMOUNT_UNIT}),?\s+minus\s+({NUM})\s*({PROSE_UNIT}),\s*", r"\1 minus \2 \3 "),
+    (rf"^({_AMOUNT_UNIT}),?\s+plus\s+(?:(?:an?|1|one)\s+)?(?:generous\s+)?(?:pinch|dash|splash|few\s+extra\s+drops)(?:\s+of)?,?\s+", r"\1 "),   # "1 teaspoon plus 1 pinch kosher salt"
+    (r"[“\"]?\b(?:tipo\s+)?00[”\"]?(?:\s+(?:fine\s+)?italian(?:-style)?(?:\s+bread)?)?(?:\s+flour)?(?=\s+(?:or|flour)\b|,|$)(?:\s+flour)?", "tipo 00 flour"),
+    (r"[“”]", ""),
+    (rf"^({NUM})\s+({_COLOURS})(?:,\s+({NUM})\s+({_COLOURS}))?\s+and\s+({NUM})\s+({_COLOURS})\s+bell\s+peppers?(.*)$",   # "1 red and 1 yellow bell pepper, diced"
+     lambda m: "\n".join(f"{n} {c} bell pepper{m[7]}" for n, c in ((m[1], m[2]), (m[3], m[4]), (m[5], m[6])) if n)),
+    (rf"^({NUM}\s[^,(\n]*?)(?<!spoons)(?<!spoon)\s+and\s+({NUM}\s[^\n]+)$", r"\1" + "\n" + r"\2"),                                           # "2 large eggs and 1 egg yolk"
+    (r"\s+in\s+(?=(?:\d+|one)\s+(?:thin\s+|equal\s+|thick\s+)?(?:pieces?|slices?|portions?)\b)", ", in "),
+    (r"(?<![,\n])\s+(?=(?:soaked|diluted|mixed\s+to|rehydrated|moistened|blanched|toasted\s+in|kneaded|that\s+ha(?:s|ve)\s+been|including|seasoned\s+lightly|"
+     r"cut\s+(?:from|into)|to\s+(?:make|equal|yield)|yielding|shaved\s+as|sliced\s+thinly|available\s+in|sometimes\s+referred|squeezed\s+from|reserved\s+from|"
+     r"with\s+(?:a\s+(?:good|pocket|thin)|good|at\s+least|bone|skin|spine|core|live|the\s+main|\d+\s+inch)|of\s+the\s+sort|measuring|closely\s+trimmed|tied\s+in|studded)\b)", ", "),
+    (rf"^((?:{_AMOUNT_UNIT}|{NUM}(?:\s+(?:large|small|medium|medium-size))?)\s+(?!(?:to|or|and|about|plus)\b)[^,(/\d{VG}]+?)(?<! in)(?<! to)(?<! or)(?<! and)(?<! each)(?<! every)(?<! into)(?<! make)(?<! yield)(?<! from)(?<! plus)(?<! about)\s+(?:about\s+)?{NUM}(?:\s+(?:to|or)\s+{NUM})?\s+(?:large|small|medium|sticks?|cups?|slices|pounds|ounces|bunch|lemons|limes|pears)\b[^,]*", r"\1"),   # "2 cups lemon juice about 12 lemons, chilled"
+)]
+
+
+def _unread(raw: str, ctx: "Context") -> bool:
+    """True when some part of the line would come out as a name that is only a fragment (what Resolver.resolve reports as needs_rule)."""
+    for part in split_plus_clause(raw):
+        if is_optional_line(part):
+            continue
+        line = parse_line(part)
+        if not line.name or EQUIPMENT_LINE_RE.match(line.name):
+            continue
+        names = [line.name]
+        if line.amount is None and re.search(r"\sand\s", line.name) and not FRUIT_SOURCE_RE.match(line.name):
+            names = re.split(r"\s+and\s+", line.name)
+        elif line.amount is not None and (salt_pepper := SALT_AND_PEPPER_RE.match(line.name)):
+            names = list(salt_pepper.groups())
+        for name in names:
+            line.name = name.strip()
+            generic = apply_renames(line)
+            if not generic:
+                first = ctx.resolver.first_option(line.name, Resolver.split_alternatives(line.name))
+                generic = strip_brands(ctx.resolver.split_leading_prep(first)[0])
+            clean = Resolver.entry_name(generic)
+            if ctx.resolver.known(generic) is None and (BARE_WORDS_RE.fullmatch(clean) or suspicious_name(clean)):
+                return True
+    return False
+
+
+def second_try(raw: str, ctx: "Context") -> list[str]:
+    """The line itself, or for a line that can't be read its rewritten form (sometimes two lines) if that one can."""
+    if not _unread(raw, ctx):
+        return [raw]
+    text = " ".join(raw.replace("\xa0", " ").split())
+    for pattern, new in SECOND_TRY:
+        text = pattern.sub(new, text)
+        lines = [t.strip() for t in text.split("\n") if t.strip()]
+        if lines and not any(_unread(t, ctx) for t in lines):
+            return lines
+    return [raw]
+
+
 def build_ingredients(parsed: dict, ctx: Context, recipe_name: str, is_drink: bool = False):
     """(US ingredients, Metric ingredients, optional-line texts, restriction ids or None).
     In a drink recipe the brand names stay in the shown ingredient names; the match is on the generic ingredient either way."""
@@ -1873,8 +1979,11 @@ def build_ingredients(parsed: dict, ctx: Context, recipe_name: str, is_drink: bo
         for item in section["items"]:
             whole = item["raw"]
             overridden = ctx.overrides.get(line_key(whole))
+            texts = [(whole, None)]                                     # (line, the entry it must match or None)
             if overridden:                                              # a hand-written answer for this exact line
-                for row in overridden:
+                texts = [(row["name"].strip(), (row["match_as"] or "").strip() or None) for row in overridden if row["kind"] == "rewrite"]
+                texts = [(t, forced) for text, forced in texts for t in ([text] if forced else second_try(text, ctx))]
+                for row in overridden:                                  # ("rewrite": the same line in clearer words, read below like any other)
                     if row["kind"] == "cookware":
                         ctx.page_cookware.append(row["name"].strip())
                     elif row["kind"] == "substitution":                 # name = the ingredient, us/metric_quantity = what can replace it
@@ -1893,12 +2002,15 @@ def build_ingredients(parsed: dict, ctx: Context, recipe_name: str, is_drink: bo
                         metric_text = (row.get("metric_quantity") or "").strip()
                         lines.append((Line(raw=whole, name=row["name"].strip(), fixed_us=us_text,
                                            fixed_metric=metric_text or us_text), (row["match_as"] or row["name"]).strip()))
-                continue
-            if re.search(r"\bfrom\s+above\b", whole, re.I):
+                if not texts:
+                    continue
+            elif re.search(r"\bfrom\s+above\b", whole, re.I):
                 continue                                                # a mix made earlier on the page: its parts are listed above
-            if FROM_ABOVE_RE.search(whole) and not re.match(r"^\s*\d", whole) and not item.get("quantity"):
+            elif FROM_ABOVE_RE.search(whole) and not re.match(r"^\s*\d", whole) and not item.get("quantity"):
                 continue                                                # a back-reference to an earlier line
-            for raw in split_plus_clause(whole):                        # "X, plus 1 tablespoon Y" -> two lines
+            elif not (item.get("link") and ctx.sub_recipe_id and ctx.sub_recipe_id(item["link"]) is not None):
+                texts = [(t, None) for t in second_try(whole, ctx)]
+            for raw, forced in [(part, f) for text, f in texts for part in split_plus_clause(text)]:   # "X, plus 1 tablespoon Y" -> two lines
                 if re.match(r"^or\s+\S", raw, re.I) and lines:          # "or 2 medium waxy potatoes": an alternative to the line above
                     lines[-1][0].alts.append(re.sub(r"^or\s+", "", raw, flags=re.I).strip())
                     continue
@@ -1909,6 +2021,9 @@ def build_ingredients(parsed: dict, ctx: Context, recipe_name: str, is_drink: bo
                 line = parse_line(raw)
                 line.link = item.get("link")
                 if not line.name:
+                    continue
+                if forced:
+                    lines.append((line, forced))
                     continue
                 if EQUIPMENT_LINE_RE.match(line.name):                         # "Cheesecloth", "Kitchen twine", "Aluminum foil": cookware, not food
                     ctx.page_cookware.append(line.name.strip())
